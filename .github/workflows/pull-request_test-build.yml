@@ -29,3 +29,22 @@ jobs:
 
       - name: Test project
         run: mvn -B package
+
+  test-native:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout [${{ github.head_ref || github.ref_name }}]
+        uses: actions/checkout@v4
+
+      # Quarkus 4 requires GraalVM 25 for native builds
+      - name: Setup GraalVM
+        uses: graalvm/setup-graalvm@v1
+        with:
+          distribution: ${{ env.distribution }}
+          java-version: '25'
+          cache: 'maven'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Test native executable
+        run: mvn -B verify -Dnative

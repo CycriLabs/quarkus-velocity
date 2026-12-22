@@ -1,0 +1,1 @@
+$arrayList.size() $arrayList.get(0) $immutableList.size() $immutableList.contains("c") $hashMap.get("k") $hashMap.k $hashMap.containsKey("z") $treeMap.firstKey() $text.toUpperCase() $text.length() $price.scale() $date.year $item.name

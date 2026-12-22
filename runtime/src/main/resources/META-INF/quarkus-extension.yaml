@@ -1,0 +1,12 @@
+name: "Velocity"
+description: "Render templates with the Apache Velocity template engine"
+metadata:
+  keywords:
+    - "velocity"
+    - "template"
+  guide: "https://github.com/CycriLabs/quarkus-velocity"
+  categories:
+    - "miscellaneous"
+  status: "stable"
+  config:
+    - "quarkus.velocity."
