@@ -1,8 +1,8 @@
 # Quarkus Velocity Extension
 
 This Quarkus extension allows you to use the Apache Velocity template engine in your
-Quarkus application without you taking care about registering the engine and the related
-classes for native builds.
+Quarkus application. It provides an injectable `VelocityEngine` and registers the classes
+and templates that are required for native builds.
 
 ## Usage
 
@@ -19,6 +19,54 @@ Add the following dependency to your `pom.xml`:
 Currently, the extension is not available in Maven Central. You can build it from source
 and install it to your local Maven repository. Alternatively, you can add the Github
 Registry in your local Maven `settings.xml`.
+
+Put your templates into `src/main/resources/velocity` and inject the engine. Template names
+are full classpath paths:
+
+```java
+@Inject
+VelocityEngine engine;
+
+String render() {
+    VelocityContext context = new VelocityContext();
+    context.put("name", "World");
+    StringWriter writer = new StringWriter();
+    engine.getTemplate("velocity/hello.vm").merge(context, writer);
+    return writer.toString();
+}
+```
+
+To configure the engine entirely yourself, declare your own `VelocityEngine` bean. It
+replaces the one provided by the extension.
+
+### Configuration
+
+| Property                                | Default    | Description                                                                                                                 |
+|-----------------------------------------|------------|-----------------------------------------------------------------------------------------------------------------------------|
+| `quarkus.velocity.template-root`        | `velocity` | Classpath directory with the templates. Included in native images and watched in dev mode. Fixed at build time.             |
+| `quarkus.velocity.properties."<name>"`  |            | Any Apache Velocity property, e.g. `quarkus.velocity.properties."runtime.strict_mode.enable"=true`. Can be set at runtime. |
+
+### Native images
+
+Velocity calls methods by reflection. The extension registers common JDK types such as
+collections, strings, numbers and dates. Annotate your own classes that are used in
+templates with `@RegisterForReflection`.
+
+## Upgrading to 2.0.0
+
+- Quarkus 4.0 or later is required. Native builds need GraalVM or Mandrel 25.
+- A `VelocityEngine` bean is now provided. Existing beans of that type take precedence, so
+  no change is needed if you already produce one.
+- The feature is now called `velocity` instead of `quarkus-velocity`.
+
+## Development
+
+```shell
+mvn verify            # JVM tests
+mvn verify -Dnative   # additionally tests the native executable
+```
+
+Without a local GraalVM, add `-Dquarkus.native.container-build=true`.
 
 ## Versions
 

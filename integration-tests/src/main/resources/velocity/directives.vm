@@ -1,0 +1,1 @@
+#macro(tag $v)<$v>#end#set($sum = 0)#foreach($e in $treeMap.entrySet())#set($sum = $sum + $e.value)$foreach.count:$e.key#tag($e.value)#if($foreach.hasNext),#end#end sum=$sum
