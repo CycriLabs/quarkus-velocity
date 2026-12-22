@@ -1,3 +1,18 @@
+# [2.0.0](https://github.com/CycriLabs/quarkus-velocity/compare/1.16.0...2.0.0) (2026-12-22)
+
+
+### Features
+
+* bump quarkus to 4.0.2.1 ([64fd424](https://github.com/CycriLabs/quarkus-velocity/commit/64fd4241a40c33feea4a85c214a27f502f15bd08))
+* provide injectable VelocityEngine and harden native support ([39d117d](https://github.com/CycriLabs/quarkus-velocity/commit/39d117d0728a400f93fbc540dfe8e8c9382a43c5))
+
+
+### BREAKING CHANGES
+
+* requires Quarkus 4.0 or later
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
 # [1.16.0](https://github.com/CycriLabs/quarkus-velocity/compare/1.15.0...1.16.0) (2026-03-29)
 
 
