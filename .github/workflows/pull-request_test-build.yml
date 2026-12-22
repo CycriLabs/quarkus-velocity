@@ -37,14 +37,14 @@ jobs:
       - name: Checkout [${{ github.head_ref || github.ref_name }}]
         uses: actions/checkout@v4
 
-      # Quarkus 4 requires GraalVM 25 for native builds
       - name: Setup GraalVM
         uses: graalvm/setup-graalvm@v1
         with:
           distribution: ${{ env.distribution }}
-          java-version: '25'
+          java-version: ${{ env.java-version }}
           cache: 'maven'
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      # Builds in the Mandrel image of Quarkus: Oracle GraalVM 25.0.4 lacks an internal method Quarkus 4.0.2.1 calls
       - name: Test native executable
-        run: mvn -B verify -Dnative
+        run: mvn -B verify -Dnative -Dquarkus.native.container-build=true
