@@ -6,7 +6,7 @@
 
     <groupId>com.cycrilabs</groupId>
     <artifactId>quarkus-velocity-parent</artifactId>
-    <version>2.0.0</version>
+    <version>2.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>Quarkus Velocity Extension - Parent</name>
 
